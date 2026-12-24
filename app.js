@@ -1,4 +1,4 @@
-/* NutriNest — Interactive Menu, Daily Pairings, Order Bag & WhatsApp Integration */
+/* NutriNest — Interactive Menu, Healthy Habits, Mobility, Order Bag & WhatsApp Integration */
 (() => {
   'use strict';
 
@@ -370,34 +370,169 @@
     }
   ];
 
-  const PAIRINGS = [
+  const HEALTHY_HABITS = [
     {
-      id: 'pair-morning',
-      time: 'Morning Glow',
-      title: 'Club Walk Refresher',
-      itemIds: ['fb-berry-kiwi', 'fj-orange-fresh'],
-      label: 'Classic fresh start'
+      id: 'hh-gym',
+      title: 'Gym & Strength',
+      duration: '45–60 min',
+      timing: 'Morning or evening',
+      desc: 'Progressive strength training to build muscle, support bone density, and keep metabolism active.',
+      tipLabel: 'Fuel pairing',
+      tip: 'Protein Yogurt & Fruit Bowl or Moong Sprouts Chaat',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6.5 5v14"/><path d="M17.5 5v14"/></svg>'
     },
     {
-      id: 'pair-workout',
-      time: 'Post-Workout',
-      title: 'Green Protein Refuel',
-      itemIds: ['vj-green-glow', 'hs-sprouts-chaat', 'hs-granola-bars'],
-      label: 'Hydrate & recover'
+      id: 'hh-yoga',
+      title: 'Yoga',
+      duration: '30–45 min',
+      timing: 'Early morning',
+      desc: 'Mindful postures paired with calm breathing to improve balance, posture, flexibility, and focus.',
+      tipLabel: 'Fuel pairing',
+      tip: 'Lauki, Amla & Mint Tonic',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 9v5"/><path d="M5 12c2.5 0 4.5-2 7-2s4.5 2 7 2"/><path d="M8 20c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5"/></svg>'
     },
     {
-      id: 'pair-evening',
-      time: 'Evening Pause',
-      title: 'Balcony Tea & Crunch',
-      itemIds: ['tc-tulsi-ginger', 'hs-roasted-makhana'],
-      label: 'Light, caffeine-free'
+      id: 'hh-hot-yoga',
+      title: 'Hot Yoga',
+      duration: '45–60 min',
+      timing: 'Heated studio flow',
+      desc: 'Dynamic sequences practiced in a warm room for deeper stretching, endurance, and sweat detox.',
+      tipLabel: 'Rehydrate with',
+      tip: 'Sweet Lime (Mosambi) Juice — no added sugar',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
     },
     {
-      id: 'pair-pantry',
-      time: 'Home Kitchen',
-      title: 'Starter Healthy Pantry',
-      itemIds: ['pt-chakki-atta', 'pt-yellow-moong', 'pt-red-masoor'],
-      label: 'Everyday staples bundle'
+      id: 'hh-walking',
+      title: 'Walking',
+      duration: '30–45 min',
+      timing: 'Club 2 loop · Daily',
+      desc: 'Brisk low-impact steps that support heart health, smooth digestion, joint comfort, and clear mood.',
+      tipLabel: 'Fuel pairing',
+      tip: 'Fresh Valencia Orange Juice or Seasonal Fruit Bowl',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2"/><path d="m11 9 2.5 4 3.5 1.5"/><path d="m13.5 13-2 7"/><path d="m11 9-3.5 4"/><path d="m9 15-2 5"/></svg>'
+    },
+    {
+      id: 'hh-cardio',
+      title: 'Jogging & Cycling',
+      duration: '25–40 min',
+      timing: 'Morning tracks',
+      desc: 'Rhythmic aerobic movement that builds stamina, lung capacity, and steady all-day energy.',
+      tipLabel: 'Fuel pairing',
+      tip: 'ABC Carrot Beetroot Elixir',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'
+    },
+    {
+      id: 'hh-hydration',
+      title: 'Daily Hydration',
+      duration: 'All day',
+      timing: 'Between meals',
+      desc: 'Consistent water, herbal brews, and fresh vegetable juices to keep skin glowing and energy steady.',
+      tipLabel: 'Sip on',
+      tip: 'Cucumber Spinach Green Glow',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>'
+    },
+    {
+      id: 'hh-whole-foods',
+      title: 'Whole-Food Meals',
+      duration: '3 balanced plates',
+      timing: 'Home kitchen habit',
+      desc: 'Anchoring daily meals with stone-milled flour, unpolished daal, brown rice, and seasonal fruits.',
+      tipLabel: 'Pantry pick',
+      tip: 'Chakki Atta & Unpolished Yellow Moong Daal',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+    },
+    {
+      id: 'hh-sleep',
+      title: 'Restful Sleep',
+      duration: '7–8 hrs',
+      timing: 'Evening wind-down',
+      desc: 'Dimming lights early and skipping late caffeine so your body recovers deeply overnight.',
+      tipLabel: 'Night cup',
+      tip: 'Turmeric Haldi Latte or Tulsi Ginger Tea',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+    }
+  ];
+
+  const MOBILITY_ROUTINES = [
+    {
+      id: 'mb-neck-shoulders',
+      title: 'Neck & Shoulder Rolls',
+      duration: '3–5 min',
+      timing: 'Midday desk break',
+      desc: 'Slow controlled circles easing upper-trap tightness and neck tension caused by laptop or phone posture.',
+      tipLabel: 'Focus area',
+      tip: 'Cervical spine & shoulder blades',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>'
+    },
+    {
+      id: 'mb-hip-openers',
+      title: 'Hip Openers (90/90 Flow)',
+      duration: '5–8 min',
+      timing: 'Pre- or post-walk',
+      desc: 'Seated internal and external hip rotation restoring smooth stride length and relieving lower-back stiffness.',
+      tipLabel: 'Focus area',
+      tip: 'Hip capsules & glute flexibility',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'
+    },
+    {
+      id: 'mb-thoracic',
+      title: 'Thoracic Spine Twists',
+      duration: '4–6 min',
+      timing: 'Morning wakeup',
+      desc: 'Gentle open-book rotations unlocking mid-back stiffness for upright posture and fuller breathing.',
+      tipLabel: 'Focus area',
+      tip: 'Upper/mid-back & rib cage',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>'
+    },
+    {
+      id: 'mb-cat-cow',
+      title: 'Cat-Cow Spine Flow',
+      duration: '3–5 min',
+      timing: 'Anytime reset',
+      desc: 'Smooth arching and rounding of the back in sync with your breath to lubricate every vertebra.',
+      tipLabel: 'Focus area',
+      tip: 'Full spine warm-up & core control',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3-8 15-8 18 0"/><path d="M3 12c4 6 14 6 18 0"/></svg>'
+    },
+    {
+      id: 'mb-ankle',
+      title: 'Ankle Mobility Circles',
+      duration: '3–4 min',
+      timing: 'Before gym or walk',
+      desc: 'Controlled ankle rolls and gentle knee-to-wall glides improving balance and comfortable squatting.',
+      tipLabel: 'Focus area',
+      tip: 'Ankle dorsiflexion & calf prep',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>'
+    },
+    {
+      id: 'mb-wrist',
+      title: 'Wrist & Forearm Stretch',
+      duration: '2–4 min',
+      timing: 'Typing & gym breaks',
+      desc: 'Soft palm presses and wrist circles that release tension after working at a desk or holding weights.',
+      tipLabel: 'Focus area',
+      tip: 'Wrists, grip & forearm flexors',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>'
+    },
+    {
+      id: 'mb-hamstring',
+      title: 'Hamstring & Calf Lengthening',
+      duration: '5–6 min',
+      timing: 'Post-workout cool down',
+      desc: 'Easy towel or wall stretches easing back-of-leg tightness so walking and climbing stairs feel light.',
+      tipLabel: 'Focus area',
+      tip: 'Hamstrings, calves & Achilles',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 11 5-5 5 5"/><path d="m7 17 5-5 5 5"/></svg>'
+    },
+    {
+      id: 'mb-squat',
+      title: 'Deep Squat Hold',
+      duration: '3–5 min',
+      timing: 'Evening unwind',
+      desc: 'Holding a relaxed resting squat near support opens the hips, groin, ankles, and lower back naturally.',
+      tipLabel: 'Focus area',
+      tip: 'Full lower-body joint range',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
     }
   ];
 
@@ -463,7 +598,14 @@
   const categoryTabs = document.getElementById('category-tabs');
   const categoryGrid = document.getElementById('category-grid');
   const tagFilters = document.getElementById('tag-filters');
-  const pairingsGrid = document.getElementById('pairings-grid');
+  const habitsGrid = document.getElementById('habits-grid');
+  const mobilityGrid = document.getElementById('mobility-grid');
+  const habitsDropdown = document.getElementById('dropdown-healthy-habits');
+  const mobilityDropdown = document.getElementById('dropdown-mobility');
+  const habitsShell = document.getElementById('habits-shell');
+  const mobilityShell = document.getElementById('mobility-shell');
+  const habitsTrigger = document.getElementById('habits-trigger');
+  const mobilityTrigger = document.getElementById('mobility-trigger');
 
   const headerBagCount = document.getElementById('header-bag-count');
   const floatingBagBar = document.getElementById('floating-bag-bar');
@@ -592,29 +734,62 @@
     }).join('');
   }
 
-  function renderPairings() {
-    pairingsGrid.innerHTML = PAIRINGS.map((pair) => {
-      const resolved = pair.itemIds.map(getItemById).filter(Boolean);
-      const total = resolved.reduce((sum, item) => sum + item.price, 0);
-      const itemsList = resolved.map((it) => `<li>${escapeHtml(it.name)}</li>`).join('');
-
-      return `
-        <article class="pairing-card reveal">
-          <span class="pairing-time">${escapeHtml(pair.time)}</span>
-          <h3>${escapeHtml(pair.title)}</h3>
-          <ul class="pairing-items">${itemsList}</ul>
-          <div class="pairing-footer">
-            <div>
-              <span class="pairing-price">${formatINR(total)}</span>
-              <span class="pairing-save">${escapeHtml(pair.label)}</span>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" data-pairing-id="${pair.id}">
-              Add Combo
-            </button>
+  function renderWellnessCards(gridEl, dropdownEl, items, sectionId, shellEl, triggerEl) {
+    if (gridEl) {
+      gridEl.innerHTML = items.map((entry) => `
+        <article class="wellness-card" id="card-${entry.id}">
+          <div class="wellness-card-top">
+            <span class="wellness-card-icon" aria-hidden="true">${entry.icon}</span>
+            <span class="wellness-duration">${escapeHtml(entry.duration)}</span>
+          </div>
+          <h3>${escapeHtml(entry.title)}</h3>
+          <span class="wellness-timing">${escapeHtml(entry.timing)}</span>
+          <p>${escapeHtml(entry.desc)}</p>
+          <div class="wellness-pairing-tip">
+            <strong>${escapeHtml(entry.tipLabel)}:</strong> ${escapeHtml(entry.tip)}
           </div>
         </article>
-      `;
-    }).join('');
+      `).join('');
+    }
+
+    if (dropdownEl) {
+      dropdownEl.innerHTML = items.map((entry) => `
+        <button type="button" class="dropdown-item" role="menuitem" data-target-section="${sectionId}" data-target-card="card-${entry.id}">
+          <strong>${escapeHtml(entry.title)}</strong>
+          <span>${escapeHtml(entry.duration)} · ${escapeHtml(entry.timing)}</span>
+        </button>
+      `).join('');
+
+      dropdownEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('.dropdown-item');
+        if (!btn) return;
+        const sectionEl = document.getElementById(btn.dataset.targetSection);
+        const cardId = btn.dataset.targetCard;
+        if (shellEl && triggerEl) {
+          shellEl.classList.add('is-open');
+          triggerEl.setAttribute('aria-expanded', 'true');
+        }
+        if (sectionEl) {
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        setTimeout(() => {
+          document.querySelectorAll('.wellness-card.is-highlighted').forEach((c) => c.classList.remove('is-highlighted'));
+          const cardEl = document.getElementById(cardId);
+          if (cardEl) {
+            cardEl.classList.add('is-highlighted');
+            setTimeout(() => cardEl.classList.remove('is-highlighted'), 2200);
+          }
+        }, 380);
+        btn.blur();
+      });
+    }
+
+    if (triggerEl && shellEl) {
+      triggerEl.addEventListener('click', () => {
+        const isOpen = shellEl.classList.toggle('is-open');
+        triggerEl.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
   }
 
   function syncCategorySelectionUI() {
@@ -822,21 +997,6 @@
     }
   });
 
-  pairingsGrid.addEventListener('click', (event) => {
-    const btn = event.target.closest('[data-pairing-id]');
-    if (!btn) return;
-    const pairing = PAIRINGS.find((p) => p.id === btn.dataset.pairingId);
-    if (!pairing) return;
-    pairing.itemIds.forEach((id) => {
-      state.bag[id] = (state.bag[id] || 0) + 1;
-    });
-    saveBag();
-    renderMenu();
-    updateBagUI(true);
-    showToast(`Added "${pairing.title}" combo to bag`);
-    openBag();
-  });
-
   bagItemsContainer.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-bag-action]');
     if (!btn) return;
@@ -963,8 +1123,22 @@
     els.forEach((el) => io.observe(el));
   }
 
+  // Keep dropdown aria-expanded in sync on hover/focus
+  document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+    const trig = dd.querySelector('.nav-dropdown-trigger');
+    if (!trig) return;
+    const setOpen = (open) => trig.setAttribute('aria-expanded', String(open));
+    dd.addEventListener('mouseenter', () => setOpen(true));
+    dd.addEventListener('mouseleave', () => setOpen(false));
+    dd.addEventListener('focusin', () => setOpen(true));
+    dd.addEventListener('focusout', (e) => {
+      if (!dd.contains(e.relatedTarget)) setOpen(false);
+    });
+  });
+
   // Initial render
-  renderPairings();
+  renderWellnessCards(habitsGrid, habitsDropdown, HEALTHY_HABITS, 'healthy-habits', habitsShell, habitsTrigger);
+  renderWellnessCards(mobilityGrid, mobilityDropdown, MOBILITY_ROUTINES, 'mobility', mobilityShell, mobilityTrigger);
   syncCategorySelectionUI();
   renderMenu();
   updateBagUI(false);

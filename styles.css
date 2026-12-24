@@ -266,20 +266,26 @@ a {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 22px;
 }
 
-.main-nav a {
+.main-nav > a,
+.nav-dropdown-trigger {
   text-decoration: none;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  color: rgba(255, 252, 246, 0.86);
+  color: rgba(255, 252, 246, 0.88);
   transition: color 0.18s ease;
   position: relative;
-  padding-block: 4px;
+  padding-block: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
 }
 
-.main-nav a::after {
+.main-nav > a::after,
+.nav-dropdown-trigger::after {
   content: '';
   position: absolute;
   left: 0;
@@ -292,13 +298,103 @@ a {
   transition: transform 0.2s ease;
 }
 
-.main-nav a:hover,
-.main-nav a:focus-visible {
+.main-nav > a:hover,
+.main-nav > a:focus-visible,
+.nav-dropdown:hover .nav-dropdown-trigger,
+.nav-dropdown:focus-within .nav-dropdown-trigger {
   color: var(--white);
 }
 
-.main-nav a:hover::after {
+.main-nav > a:hover::after,
+.nav-dropdown:hover .nav-dropdown-trigger::after,
+.nav-dropdown:focus-within .nav-dropdown-trigger::after {
   transform: scaleX(1);
+}
+
+/* Header Hover Dropdowns for Healthy Habits & Mobility */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-trigger svg {
+  transition: transform 0.22s ease;
+  opacity: 0.82;
+}
+
+.nav-dropdown:hover .nav-dropdown-trigger svg,
+.nav-dropdown:focus-within .nav-dropdown-trigger svg {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, 10px);
+  width: 310px;
+  max-height: min(72vh, 460px);
+  overflow-y: auto;
+  background: var(--cream-light);
+  color: var(--ink);
+  border: 1px solid var(--gold-border);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 20px 44px -18px rgba(17, 46, 32, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s ease;
+  z-index: 110;
+}
+
+/* Invisible hover bridge so moving from link into dropdown stays open */
+.nav-dropdown-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+
+.nav-dropdown:hover .nav-dropdown-panel,
+.nav-dropdown:focus-within .nav-dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 6px);
+}
+
+.dropdown-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 9px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+  background: var(--sage-tint);
+}
+
+.dropdown-item strong {
+  font-family: var(--font-display);
+  font-size: 0.93rem;
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.dropdown-item span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.3;
 }
 
 .header-actions {
@@ -1147,93 +1243,242 @@ a {
 }
 
 /* ============================================================
- * Daily Pairings Section
+ * Healthy Habits & Mobility (Hover-Reveal Sections)
  * ============================================================ */
-.pairings-section {
+.promise-section {
   background: var(--cream-deep);
   border-top: 1px solid var(--gold-border-soft);
   border-bottom: 1px solid var(--gold-border-soft);
 }
 
-.pairings-grid {
+.wellness-section {
+  padding: 46px 0;
+}
+
+.healthy-habits-section {
+  padding-top: 66px;
+}
+
+.mobility-section {
+  padding-top: 10px;
+  padding-bottom: 72px;
+}
+
+.wellness-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.plaque-wellness {
+  --cut: 13px;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.plaque-wellness:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 14px 28px rgba(23, 62, 44, 0.2));
+}
+
+.wellness-trigger-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 32px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.wellness-shell:hover .wellness-trigger-inner,
+.wellness-shell.is-open .wellness-trigger-inner,
+.wellness-shell:focus-within .wellness-trigger-inner {
+  background: #FBF6EA;
+  border-color: var(--forest-soft);
+}
+
+.mobility-section .wellness-trigger-inner {
+  background: linear-gradient(180deg, var(--cream-light) 0%, #F4F7F1 100%);
+}
+
+.mobility-section .wellness-shell:hover .wellness-trigger-inner,
+.mobility-section .wellness-shell.is-open .wellness-trigger-inner,
+.mobility-section .wellness-shell:focus-within .wellness-trigger-inner {
+  background: #EFF4EC;
+}
+
+.wellness-trigger-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.wellness-trigger-top .eyebrow {
+  margin-bottom: 0;
+}
+
+.wellness-badge-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sage-tint);
+  color: var(--forest);
+  border: 1px solid var(--gold-border-soft);
+  display: grid;
+  place-items: center;
+}
+
+.wellness-title {
+  margin-bottom: 8px;
+}
+
+.wellness-trigger .section-desc {
+  max-width: 620px;
+}
+
+.wellness-hint {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--cream-light);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.hint-chevron {
+  transition: transform 0.28s ease;
+}
+
+.wellness-shell:hover .hint-chevron,
+.wellness-shell.is-open .hint-chevron,
+.wellness-shell:focus-within .hint-chevron {
+  transform: rotate(180deg);
+}
+
+/* Smooth animated grid-rows hover/tap reveal */
+.wellness-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, margin-top 0.32s ease;
+  margin-top: 0;
+}
+
+.wellness-shell:hover .wellness-reveal,
+.wellness-shell.is-open .wellness-reveal,
+.wellness-shell:focus-within .wellness-reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 22px;
+}
+
+.wellness-reveal-inner {
+  overflow: hidden;
+  padding: 6px 4px 14px;
+}
+
+.wellness-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
-.pairing-card {
+.wellness-card {
   background: var(--cream-light);
-  border: 1px solid var(--gold-border);
+  border: 1px solid var(--gold-border-soft);
   border-radius: var(--radius-md);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  padding: 18px 18px 16px;
   box-shadow: var(--shadow-card);
-}
-
-.pairing-time {
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--sage);
-}
-
-.pairing-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--forest);
-  margin: 0;
-  line-height: 1.22;
-}
-
-.pairing-items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: 0.87rem;
-  color: var(--ink-muted);
-  flex: 1;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pairing-items li {
-  display: flex;
-  gap: 7px;
-  align-items: flex-start;
+.wellness-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--forest-soft);
+  box-shadow: var(--shadow-soft);
 }
 
-.pairing-items li::before {
-  content: '•';
-  color: var(--sage);
-  font-weight: 700;
+.wellness-card.is-highlighted {
+  border-color: var(--forest);
+  background: var(--sage-tint);
+  box-shadow: 0 0 0 3px rgba(23, 62, 44, 0.14);
 }
 
-.pairing-footer {
+.wellness-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px dashed var(--gold-border-soft);
   gap: 8px;
 }
 
-.pairing-price {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
+.wellness-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--sage-tint);
   color: var(--forest);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
-.pairing-save {
-  display: block;
+.wellness-duration {
   font-size: 0.72rem;
-  color: var(--accent-amber);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sage);
+  background: var(--cream);
+  border: 1px solid var(--gold-border-soft);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.wellness-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.07rem;
+  line-height: 1.24;
+  font-weight: 700;
+  color: var(--forest);
+  margin: 2px 0 0;
+}
+
+.wellness-timing {
+  font-size: 0.77rem;
   font-weight: 600;
+  color: var(--accent-amber);
+}
+
+.wellness-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.wellness-pairing-tip {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--gold-border-soft);
+  font-size: 0.78rem;
+  color: var(--forest);
+  font-weight: 500;
+}
+
+.wellness-pairing-tip strong {
+  font-weight: 700;
 }
 
 /* ============================================================
@@ -1853,7 +2098,7 @@ a {
  * Responsive Breakpoints
  * ============================================================ */
 @media (max-width: 1080px) {
-  .pairings-grid,
+  .wellness-grid,
   .promise-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1937,10 +2182,14 @@ a {
   }
 
   .menu-grid,
-  .pairings-grid,
+  .wellness-grid,
   .promise-grid,
   .field-row {
     grid-template-columns: 1fr;
+  }
+
+  .wellness-trigger-inner {
+    padding: 22px 18px;
   }
 
   .menu-controls {

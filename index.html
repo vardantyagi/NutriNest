@@ -106,8 +106,24 @@
       <nav class="main-nav" aria-label="Primary navigation">
         <a href="#categories">Categories</a>
         <a href="#menu">Menu</a>
-        <a href="#pairings">Daily Pairings</a>
         <a href="#promise">Our Promise</a>
+
+        <div class="nav-dropdown" data-dropdown="healthy-habits">
+          <a href="#healthy-habits" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            Healthy Habits
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <div class="nav-dropdown-panel" id="dropdown-healthy-habits" role="menu" aria-label="Healthy Habits list"></div>
+        </div>
+
+        <div class="nav-dropdown" data-dropdown="mobility">
+          <a href="#mobility" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            Mobility
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <div class="nav-dropdown-panel" id="dropdown-mobility" role="menu" aria-label="Mobility routines list"></div>
+        </div>
+
         <a href="#visit">Visit Us</a>
       </nav>
 
@@ -132,8 +148,9 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="#categories">Categories</a>
       <a href="#menu">Menu &amp; Pantry</a>
-      <a href="#pairings">Daily Pairings</a>
       <a href="#promise">Our Promise</a>
+      <a href="#healthy-habits">Healthy Habits</a>
+      <a href="#mobility">Mobility</a>
       <a href="#visit">Visit Us</a>
       <a href="tel:08810234235" class="mobile-nav-phone">Call 08810234235</a>
     </div>
@@ -359,21 +376,6 @@
       </section>
     </div>
 
-    <!-- Daily Wellness Pairings Section -->
-    <section class="section pairings-section" id="pairings">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Simple Everyday Habits</span>
-          <h2 class="section-title">Thoughtful Daily Pairings</h2>
-          <p class="section-desc">
-            Balanced combinations inspired by morning walks, workouts, evening tea times, and weekly home kitchens.
-          </p>
-        </div>
-
-        <div class="pairings-grid" id="pairings-grid"></div>
-      </div>
-    </section>
-
     <!-- Our Promise / Why NutriNest -->
     <section class="section promise-section" id="promise">
       <div class="container">
@@ -417,6 +419,70 @@
             <h3>Easy Call-Ahead Pickup</h3>
             <p>Ring 08810234235 before your walk or workout at Club 2 and swing by Kiosk 8 to pick up your bowls, drinks, or monthly ration pack.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Healthy Habits Section (hover to reveal routines & fuel pairings) -->
+    <section class="section wellness-section healthy-habits-section" id="healthy-habits">
+      <div class="container">
+        <div class="wellness-shell" id="habits-shell" data-panel="healthy-habits">
+          <button type="button" class="wellness-trigger plaque plaque-wellness reveal" id="habits-trigger" aria-expanded="false" aria-controls="habits-reveal">
+            <span class="plaque-inner wellness-trigger-inner">
+              <span class="wellness-trigger-top">
+                <span class="wellness-badge-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </span>
+                <span class="eyebrow">Everyday Wellness</span>
+              </span>
+              <h2 class="section-title wellness-title">Healthy Habits</h2>
+              <p class="section-desc">
+                Daily routines that pair naturally with clean nutrition — from gym sessions and hot yoga to evening walks around Club 2.
+              </p>
+              <span class="wellness-hint">
+                <span class="hint-text-hover">Hover or tap to reveal 8 healthy habits</span>
+                <svg class="hint-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <div class="wellness-reveal" id="habits-reveal">
+            <div class="wellness-reveal-inner">
+              <div class="wellness-grid" id="habits-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobility Section (hover to reveal joint flows & stretches) -->
+    <section class="section wellness-section mobility-section" id="mobility">
+      <div class="container">
+        <div class="wellness-shell" id="mobility-shell" data-panel="mobility">
+          <button type="button" class="wellness-trigger plaque plaque-wellness reveal" id="mobility-trigger" aria-expanded="false" aria-controls="mobility-reveal">
+            <span class="plaque-inner wellness-trigger-inner">
+              <span class="wellness-trigger-top">
+                <span class="wellness-badge-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5v5.5"/><path d="m6 10 6 2 6-2"/><path d="m8.5 21 3.5-8 3.5 8"/></svg>
+                </span>
+                <span class="eyebrow">Move Well Daily</span>
+              </span>
+              <h2 class="section-title wellness-title">Mobility</h2>
+              <p class="section-desc">
+                Simple joint-friendly stretches and flows you can do in 3 to 8 minutes to stay loose, balanced, and pain-free.
+              </p>
+              <span class="wellness-hint">
+                <span class="hint-text-hover">Hover or tap to reveal 8 mobility routines</span>
+                <svg class="hint-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <div class="wellness-reveal" id="mobility-reveal">
+            <div class="wellness-reveal-inner">
+              <div class="wellness-grid" id="mobility-grid"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -537,7 +603,9 @@
       <div class="footer-links">
         <a href="#categories">Categories</a>
         <a href="#menu">Menu</a>
-        <a href="#pairings">Pairings</a>
+        <a href="#promise">Our Promise</a>
+        <a href="#healthy-habits">Healthy Habits</a>
+        <a href="#mobility">Mobility</a>
         <a href="tel:08810234235">08810234235</a>
       </div>
 
